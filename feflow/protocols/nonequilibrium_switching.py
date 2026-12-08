@@ -276,6 +276,8 @@ class _BaseEquilibrationUnit(ProtocolUnit):
             _set_alchemical_parameters(
                 eq_ctx, settings.lambda_functions, self._endpoint_lambda
             )
+            # Minimize before thermalizing -- This should help with stability
+            openmm.LocalEnergyMinimizer.minimize(eq_ctx)
             eq_ctx.setVelocitiesToTemperature(temperature)
 
             t0 = time.perf_counter()
