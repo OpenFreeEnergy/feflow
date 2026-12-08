@@ -65,10 +65,11 @@ class AlchemicalNonequilibriumIntegratorSettings(BaseNonequilibriumIntegrator):
     """Operator splitting for the Langevin integrator."""
     collision_rate: InversePicosecondQuantity = 1.0 / unit.picoseconds
     """Langevin collision rate (friction coefficient). Default 1/ps."""
-    nonequilibrium_steps: int = 2500
-    """Number of steps for the non-equilibrium switching (lambda 0->1 or 1->0). Default 2500 (10 ps at 4 fs)."""
-    equilibrium_steps: int = 1000
-    """Number of equilibration steps at the endpoint before each switch. Default 1000."""
+    # FIXME: WE have a colliding setting here with the protocol settings as well, reduce to one!
+    nonequilibrium_steps: int = 12500
+    """Number of steps for the non-equilibrium switching (lambda 0->1 or 1->0). Default 12500 (50 ps at 4 fs)."""
+    equilibrium_steps: int = 1000000
+    """Number of equilibration steps at the endpoint before each switch. Default 1000000 (4 ns at 4 fs)."""
     barostat_frequency: TimestepQuantity = 25 * unit.timestep
     """
     Frequency at which volume scaling changes should be attempted.

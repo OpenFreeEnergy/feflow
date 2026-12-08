@@ -117,7 +117,7 @@ class NonEquilibriumSwitchingSettings(Settings):
     Must be a multiple of work_save_frequency.
     """
 
-    num_switches: int = 100
+    num_switches: int = 80
     """
     Number of independent NEQ switch trajectories to run per direction.
     The protocol creates this many forward (lambda 0->1) switches and this many
@@ -143,7 +143,7 @@ class NonEquilibriumSwitchingSettings(Settings):
         neq_steps = (
             self.integrator_settings.nonequilibrium_steps
             if self.integrator_settings
-            else 2500
+            else 12500
         )
 
         if self.work_save_frequency is None:
